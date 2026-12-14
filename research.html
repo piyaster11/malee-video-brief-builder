@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Malee Research Request</title>
+<meta name="description" content="Request a market research paper from Malee's AI research team. Get a ticket number; the request is vetted before work starts.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="research.css">
+</head><body class="rr">
+<div class="rr-top">
+  <div class="rr-logo"><i><b style="background:#1A73E8"></b><b style="background:#34A853"></b><b style="background:#FBBC04"></b></i>Malee · Brief builders</div>
+  <nav class="rr-tabs" aria-label="Brief builders"><a href="./">🎬 Video</a><a href="image.html">🖼 Image</a><a href="research.html" class="on" aria-current="page">🔎 Research</a></nav>
+</div>
+<div class="rr-wrap">
+<div id="formView">
+  <header class="hero">
+    <p class="eyebrow">Malee Research Request</p>
+    <h1>Ask a question.<br>Get a researched answer.</h1>
+    <p>Tell us the market and what you need to decide. Every field is optional except who you are and at least one country or category. Anything you leave blank is the researcher's choice.</p>
+    <ol class="steps"><li><b>1</b> Submit</li><li><b>2</b> Vetting and summary</li><li><b>3</b> Approval</li><li><b>4</b> Research</li><li><b>5</b> Cross-check</li><li><b>6</b> Final PDF</li></ol>
+  </header>
+  <div id="alerts" aria-live="polite"></div>
+  <form id="rrForm" novalidate autocomplete="on">
+    <div class="hp" aria-hidden="true"><label>Leave this empty<input type="text" id="honey" tabindex="-1" autocomplete="off"></label></div>
+
+    <section class="card"><h2><span class="n n1">1</span>About you</h2><p class="sub">So we know who to come back to.</p>
+      <div class="grid2">
+        <label class="f"><span>Your name <i class="req">*</i></span><input type="text" id="name" autocomplete="name" placeholder="e.g. Somchai P."></label>
+        <label class="f"><span>Email <i class="req">*</i></span><input type="email" id="email" autocomplete="email" placeholder="name@malee.co.th"></label>
+        <label class="f"><span>Team / department</span><input type="text" id="team" placeholder="e.g. Export, Marketing, NPD"></label>
+        <label class="f"><span>Desired due date</span><input type="date" id="due"></label>
+      </div>
+      <div class="f"><span class="lbl">Urgency</span><div class="seg" style="max-width:320px"><label><input type="radio" name="urgency" value="normal" checked><span>Normal</span></label><label><input type="radio" name="urgency" value="urgent"><span>Urgent</span></label></div></div>
+    </section>
+
+    <section class="card"><h2><span class="n n2">2</span>Market</h2><p class="sub">Pick one or more countries, or type your own. At least one country or category is needed.</p>
+      <div class="chips" id="countryChips"><label><input type="checkbox" name="country" value="South Korea"><span>South Korea</span></label><label><input type="checkbox" name="country" value="Japan"><span>Japan</span></label><label><input type="checkbox" name="country" value="China"><span>China</span></label><label><input type="checkbox" name="country" value="Hong Kong"><span>Hong Kong</span></label><label><input type="checkbox" name="country" value="Taiwan"><span>Taiwan</span></label><label><input type="checkbox" name="country" value="Vietnam"><span>Vietnam</span></label><label><input type="checkbox" name="country" value="Malaysia"><span>Malaysia</span></label><label><input type="checkbox" name="country" value="Singapore"><span>Singapore</span></label><label><input type="checkbox" name="country" value="Indonesia"><span>Indonesia</span></label><label><input type="checkbox" name="country" value="Philippines"><span>Philippines</span></label><label><input type="checkbox" name="country" value="Cambodia"><span>Cambodia</span></label><label><input type="checkbox" name="country" value="Myanmar"><span>Myanmar</span></label><label><input type="checkbox" name="country" value="Laos"><span>Laos</span></label><label><input type="checkbox" name="country" value="India"><span>India</span></label><label><input type="checkbox" name="country" value="Australia"><span>Australia</span></label><label><input type="checkbox" name="country" value="USA"><span>USA</span></label><label><input type="checkbox" name="country" value="Canada"><span>Canada</span></label><label><input type="checkbox" name="country" value="United Kingdom"><span>United Kingdom</span></label><label><input type="checkbox" name="country" value="Germany"><span>Germany</span></label><label><input type="checkbox" name="country" value="Netherlands"><span>Netherlands</span></label><label><input type="checkbox" name="country" value="Romania"><span>Romania</span></label><label><input type="checkbox" name="country" value="Kazakhstan"><span>Kazakhstan</span></label><label><input type="checkbox" name="country" value="UAE"><span>UAE</span></label><label><input type="checkbox" name="country" value="Saudi Arabia"><span>Saudi Arabia</span></label></div>
+      <label class="f" style="margin-top:16px"><span>Other countries</span><input type="text" id="countryOther" placeholder="Comma separated, e.g. Mongolia, Uzbekistan"></label>
+      <div class="grid2">
+        <label class="f"><span>Region</span><input type="text" id="region" placeholder="e.g. ASEAN, Middle East, CIS"></label>
+        <label class="f"><span>City tier</span><select id="tier"><option value="">Researcher's choice</option><option>Tier 1 cities</option><option>Tier 1 and 2 cities</option><option>Tier 2 and 3 cities</option><option>Nationwide</option><option>Specific cities (put in notes)</option></select></label>
+      </div>
+    </section>
+
+    <section class="card"><h2><span class="n n3">3</span>Categories</h2><p class="sub">Which product categories should the research cover?</p>
+      <div class="chips cat" id="catChips"><label><input type="checkbox" name="cat" value="Coconut water"><span>Coconut water</span></label><label><input type="checkbox" name="cat" value="Fruit juice"><span>Fruit juice</span></label><label><input type="checkbox" name="cat" value="Canned fruit"><span>Canned fruit</span></label><label><input type="checkbox" name="cat" value="Dairy / UHT"><span>Dairy / UHT</span></label><label><input type="checkbox" name="cat" value="RTD tea / coffee"><span>RTD tea / coffee</span></label><label><input type="checkbox" name="cat" value="Plant-based"><span>Plant-based</span></label><label><input type="checkbox" name="cat" value="Functional drinks"><span>Functional drinks</span></label><label><input type="checkbox" name="cat" value="Other"><span>Other</span></label></div>
+      <label class="f" style="margin-top:16px"><span>If other, which?</span><input type="text" id="catOther" placeholder="e.g. Kids' drinks, jelly drinks"></label>
+    </section>
+
+    <section class="card"><h2><span class="n n4">4</span>Research scope</h2><p class="sub">Tick what the paper should cover. Leave all unticked to let the researcher propose a scope.</p>
+      <div class="tools"><button type="button" class="link" id="scopeStd">Select the standard set</button><button type="button" class="link" id="scopeAll">Select all</button><button type="button" class="link" id="scopeNone">Clear</button></div>
+      <div class="scope" id="scopeBox"><label><input type="checkbox" name="scope" value="landscape"><span class="it"><b>Market landscape / overview</b><small>Category structure, key trends, and how the market works.</small></span></label><label><input type="checkbox" name="scope" value="size"><span class="it"><b>Market size (value / volume)</b><small>Retail value and volume, latest year plus history.</small></span></label><label><input type="checkbox" name="scope" value="growth"><span class="it"><b>Growth / CAGR and forecast</b><small>Historic growth, 3–5 year forecast, main drivers.</small></span></label><label><input type="checkbox" name="scope" value="channel"><span class="it"><b>Channel mix</b><small>Modern trade, general trade, e-commerce and on-premise split.</small></span></label><label><input type="checkbox" name="scope" value="distributors"><span class="it"><b>Distributors / importers</b><small>Who imports and distributes, with contacts where public.</small></span></label><label><input type="checkbox" name="scope" value="competitors"><span class="it"><b>Key competitors and market shares</b><small>Leading brands, shares, positioning and recent launches.</small></span></label><label><input type="checkbox" name="scope" value="pricing"><span class="it"><b>Pricing and price ladders</b><small>Shelf prices by pack size and tier, versus Malee.</small></span></label><label><input type="checkbox" name="scope" value="consumer"><span class="it"><b>Consumer insights / trends</b><small>Who buys, why, occasions, and emerging preferences.</small></span></label><label><input type="checkbox" name="scope" value="regulation"><span class="it"><b>Regulations, import duties, labelling</b><small>Tariffs, permits, standards, claims and label rules.</small></span></label><label><input type="checkbox" name="scope" value="trade"><span class="it"><b>Trade data (imports from Thailand)</b><small>Import volumes and values from Thailand and competing origins.</small></span></label><label><input type="checkbox" name="scope" value="shelf"><span class="it"><b>Retail shelf / pack formats</b><small>Pack sizes, formats and in-store presence.</small></span></label><label><input type="checkbox" name="scope" value="opportunity"><span class="it"><b>Opportunity sizing and entry recommendations</b><small>Where to play, how to enter, what it could be worth.</small></span></label><label><input type="checkbox" name="scope" value="swot"><span class="it"><b>SWOT</b><small>Strengths, weaknesses, opportunities and threats for Malee.</small></span></label></div>
+      <p class="hint">Standard set: landscape, size, growth, channels, distributors, competitors, pricing.</p>
+    </section>
+
+    <section class="card"><h2><span class="n n5">5</span>Malee context</h2><p class="sub">Why you need it. This shapes the recommendations.</p>
+      <label class="f"><span>Malee products or brands it is for</span><input type="text" id="products" placeholder="e.g. Malee Coco, Malee 100% juice, canned lychee"></label>
+      <label class="f"><span>Business question or decision this supports</span><textarea id="question" placeholder="e.g. Should we enter this market in 2027, and through which distributor type?"></textarea></label>
+    </section>
+
+    <section class="card"><h2><span class="n n6">6</span>Output</h2><p class="sub">How you want to read it.</p>
+      <div class="grid2">
+        <label class="f"><span>Depth</span><select id="depth"><option value="">Researcher's choice</option><option value="Quick brief (3–5 pages)">Quick brief (3–5 pages)</option><option value="Standard report">Standard report</option><option value="Deep dive">Deep dive</option></select></label>
+        <label class="f"><span>Language</span><select id="lang"><option value="">Researcher's choice</option><option>English</option><option>Thai</option><option>Bilingual (English and Thai)</option></select></label>
+      </div>
+      <label class="f"><span>Audience</span><input type="text" id="audience" placeholder="e.g. Executive committee, export sales team, board"></label>
+      <label class="f"><span>Reference example</span><select id="ref"><option value="">None</option><option value="Match the depth and structure of the earlier South Korea market research (Korea coconut water work).">Like the earlier South Korea market research</option><option value="Match the structure of the Malee country importer dashboards (e.g. Kazakhstan, Romania): company list, turnover, contacts, numbered sources.">Like the Malee country importer dashboards</option></select></label>
+      <label class="f"><span>Notes</span><textarea id="notes" placeholder="Anything else: sources to use, competitors to include, similar past work to match…"></textarea></label>
+    </section>
+
+    <div class="actions"><button class="btn" id="submitBtn" type="submit">Submit request</button><p class="note">You will get a ticket number. Your request goes for vetting first; research starts only after approval.</p></div>
+  </form>
+
+  <section class="mine" id="mine" hidden><h2>My tickets</h2><div id="mineList"></div><p class="hint">Saved on this device only.</p></section>
+</div>
+
+<div id="doneView" hidden>
+  <div class="done">
+    <div class="ok" aria-hidden="true">✓</div>
+    <p class="eyebrow">Your ticket number</p>
+    <div class="ticket" id="ticketNo">RR-</div>
+    <p class="msg">Your request has been sent for vetting. You'll hear back once it's approved.</p>
+    <div class="row"><button class="btn" id="copyBtn" type="button">Copy ticket number</button><button class="btn ghost" id="newBtn" type="button">New request</button></div>
+    <div class="next"><div><b>Vetting</b>Super Researcher reads your request and summarises what it will do.</div><div><b>Approval</b>The summary is approved before any research starts.</div><div><b>Cross-check</b>The finished research is cross-checked, then delivered as a PDF.</div></div>
+  </div>
+  <section class="mine" id="mine2" hidden><h2>My tickets</h2><div id="mineList2"></div></section>
+</div>
+<p class="foot">Malee Group PCL · Research requests are reviewed before work begins.</p>
+</div>
+<script src="research.js"></script>
+</body></html>
