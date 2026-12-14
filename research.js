@@ -1,7 +1,7 @@
 (function(){
 'use strict';
 // Send endpoint (FormSubmit AJAX). Switched to the hashed alias once activated.
-var ENDPOINT='https://formsubmit.co/ajax/piya+research@mail.grokbot.com';
+var ENDPOINT='https://formsubmit.co/ajax/af2c4c4b9618f4ef2854c45a8cecaac0';
 var LS_TICKETS='malee_rr_tickets_v1', LS_DRAFT='malee_rr_draft_v1';
 var CH="researcher's choice";
 var $=function(id){return document.getElementById(id)};
