@@ -49,3 +49,8 @@ details.pk summary{cursor:pointer;padding:8px 12px;font-weight:700;font-size:13p
 .row3{grid-template-columns:1fr 1fr}h1{font-size:20px}.top p{display:none}.top{padding:12px 14px}
 .mbar{display:flex;gap:8px;position:fixed;left:0;right:0;bottom:0;padding:8px 12px;background:var(--cream);border-top:3px solid var(--g);z-index:10}.mbar .btn{flex:1}.pvhead .btn{display:none}}
 @media(max-width:520px){.row2,.row3{grid-template-columns:1fr}}
+
+.tabs{display:flex;gap:8px;max-width:1280px;margin:14px auto 0;padding:0 20px}
+.tabs a{font-family:'Lilita One','Mali',sans-serif;text-decoration:none;color:var(--g);background:#fff;border:3px solid var(--g);border-radius:12px 12px 0 0;padding:8px 18px;font-size:17px}
+.tabs a.on{background:var(--g);color:#fff}
+@media(max-width:900px){.tabs{padding:0 12px}.tabs a{font-size:15px;padding:7px 12px}}

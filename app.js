@@ -13,7 +13,7 @@ var $=function(q,r){return (r||document).querySelector(q)},$$=function(q,r){retu
 function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 /* ---- i18n ---- */
 function i18n(){
-  ['.top','main','.mbar','footer'].forEach(function(q){var el=$(q);var h=el.innerHTML;
+  ['.top','nav.tabs','main','.mbar','footer'].forEach(function(q){var el=$(q);var h=el.innerHTML;
     h=h.replace(/<option([^>]*)>\[\[([^|\]]*)\|([^\]]*)\]\]<\/option>/g,function(m,a,e,t){return '<option'+a+' data-en="'+esc(e)+'" data-th="'+esc(t)+'">'+esc(e)+'</option>'});
     h=h.replace(/\[\[([^|\]]*)\|([^\]]*)\]\]/g,function(m,e,t){return '<span class="i" data-en="'+esc(e)+'" data-th="'+esc(t)+'">'+esc(e)+'</span>'});
     el.innerHTML=h;});
