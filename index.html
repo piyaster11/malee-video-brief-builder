@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Malee HyperFrames Video Brief Builder</title>
+<meta name="description" content="Fill in what you know. Get one ready-to-paste prompt for 3.Marketing-Image Gen. Every field is optional.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Mali:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<header class="top">
+  <div class="brand"><span class="dot"></span><div><h1><span class="i" data-en="Malee HyperFrames Video Brief Builder" data-th="ตัวช่วยเขียนบรีฟวิดีโอ Malee HyperFrames">Malee HyperFrames Video Brief Builder</span></h1>
+  <p>[[Every field is optional. Fill in what you know; the renderer decides the rest.|ทุกช่องไม่บังคับ กรอกเท่าที่รู้ ส่วนที่เหลือให้ผู้เรนเดอร์เลือกเอง]]</p></div></div>
+  <div class="lang"><button type="button" id="uiEn" class="on">EN</button><button type="button" id="uiTh">ไทย</button></div>
+</header>
+<main class="grid">
+<form id="form" class="col" autocomplete="off" onsubmit="return false">
+
+<section class="card"><h2><b>1</b>[[Products|สินค้า]]</h2>
+  <div class="row2">
+    <label>[[Project name|ชื่อโปรเจกต์]]<input data-k="name" type="text" data-ph="Optional|ไม่บังคับ"></label>
+    <label>[[Category|หมวดสินค้า]]<select data-k="category"><option value="">[[Your choice (show all)|ผู้เรนเดอร์เลือก (แสดงทั้งหมด)]]</option><option value="coco">[[Coconut Water|น้ำมะพร้าว]]</option><option value="fj">[[Fruit Juice|น้ำผลไม้]]</option><option value="cf">[[Canned Fruit|ผลไม้กระป๋อง]]</option></select></label>
+  </div>
+  <label>[[Products featured (any scene unless a scene picks its own)|สินค้าที่นำเสนอ (ทุกซีน ยกเว้นซีนที่เลือกเอง)]]</label>
+  <div id="pickGlobal"></div>
+</section>
+
+<section class="card"><h2><b>2</b>[[Format|รูปแบบวิดีโอ]]</h2>
+  <div class="row3">
+    <label>[[Aspect ratio|สัดส่วน]]<select data-k="ratio"><option value="">[[Your choice|เลือกให้เอง]]</option><option value="9:16">9:16 · Reels / TikTok / Stories</option><option value="1:1">1:1 · Feed</option><option value="16:9">16:9 · YouTube / TV</option></select></label>
+    <label>[[Length|ความยาว]]<select data-k="length"><option value="">[[Your choice|เลือกให้เอง]]</option><option value="6">6 s</option><option value="10">10 s</option><option value="15">15 s</option><option value="30">30 s</option></select></label>
+    <label>[[Number of scenes|จำนวนซีน]]<select data-k="nScenes"><option value="">[[Your choice|เลือกให้เอง]]</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></label>
+  </div>
+  <label class="chk"><input type="checkbox" data-k="autoSplit"> [[Auto-split timings (needs length and scene count; you can still edit each scene)|แบ่งเวลาอัตโนมัติ (ต้องเลือกความยาวและจำนวนซีน แก้ไขเองได้)]]</label>
+</section>
+
+<section class="card"><h2><b>3</b>[[Look and feel|สไตล์และบรรยากาศ]]</h2>
+  <div class="row2">
+    <label>[[Visual style|สไตล์ภาพ]]<select data-k="style"><option value="">[[Your choice|เลือกให้เอง]]</option><option value="pop-art">Pop-art</option><option value="premium / clean">Premium / clean</option><option value="festive">Festive</option><option value="sporty">Sporty</option><option value="minimal">Minimal</option></select></label>
+    <label>[[Season or occasion|เทศกาล / โอกาส]]<select data-k="occasion"><option value="">[[None / your choice|ไม่ระบุ / เลือกให้เอง]]</option><option value="Christmas">Christmas</option><option value="New Year">New Year</option><option value="Songkran">Songkran</option><option value="Chinese New Year">Chinese New Year</option><option value="summer">Summer</option><option value="back to school">Back to school</option><option value="Ramadan">Ramadan</option><option value="__custom">Custom…</option></select></label>
+  </div>
+  <label id="occCustomWrap" hidden>[[Custom occasion|เทศกาลอื่น]]<input data-k="occasionCustom" type="text"></label>
+  <div class="row2">
+    <label>[[Colour palette|โทนสี]]<select data-k="palette"><option value="">[[Your choice (match the packs)|เลือกให้เอง (ให้เข้ากับแพ็ก)]]</option><option value="Malee orange + green (#FF7A00, #0B4F3A, #FFFDF7)">Malee orange + green</option><option value="Christmas red + green + gold (#C1121F, #0B4F3A, #F2C14E)">Christmas red · green · gold</option><option value="Tropical teal + sun yellow + pink (#1FB5A8, #FFD84D, #FF4F7B)">Tropical</option><option value="Soft pastel (#FFB3C7, #B8E986, #FFF4E0)">Soft pastel</option><option value="Deep green + gold (#073626, #C9A24B, #F7F1E3)">Deep green + gold</option><option value="Red + gold (#D7191C, #F2B705, #FFF3D6)">Red + gold</option><option value="__custom">Custom colours…</option></select></label>
+    <label id="palCustomWrap" hidden>[[Custom colours|สีที่กำหนดเอง]]<span class="cols"><input type="color" data-k="c1" value="#ff7a00"><input type="color" data-k="c2" value="#0b4f3a"><input type="color" data-k="c3" value="#fffdf7"></span></label>
+  </div>
+  <label>[[Background motifs|ลวดลายพื้นหลัง]]</label>
+  <div class="chips" data-chips="motifs"></div>
+  <input data-k="motifsCustom" type="text" data-ph="Other motifs (optional)|ลวดลายอื่น ๆ (ไม่บังคับ)">
+</section>
+
+<section class="card"><h2><b>4</b>[[Scenes|ซีน]]</h2>
+  <p class="hint" id="sceneHint"></p>
+  <div id="scenes"></div>
+  <div id="total" class="total"></div>
+</section>
+
+<section class="card"><h2><b>5</b>[[Text|ข้อความ]]</h2>
+  <label>[[On-screen language|ภาษาบนหน้าจอ]]<select data-k="lang"><option value="">[[Your choice|เลือกให้เอง]]</option><option value="en">English</option><option value="th">ไทย</option><option value="bi">[[Bilingual (EN + TH)|สองภาษา (EN + TH)]]</option></select></label>
+  <div class="row2">
+    <label data-lang="en">[[Call to action (EN)|CTA (อังกฤษ)]]<input data-k="cta" type="text"></label>
+    <label data-lang="th">[[Call to action (TH)|CTA (ไทย)]]<input data-k="ctaTh" type="text"></label>
+    <label data-lang="en">[[End-card text (EN)|ข้อความเอนด์การ์ด (อังกฤษ)]]<input data-k="endCard" type="text"></label>
+    <label data-lang="th">[[End-card text (TH)|ข้อความเอนด์การ์ด (ไทย)]]<input data-k="endCardTh" type="text"></label>
+  </div>
+  <p class="hint">[[Headlines and sublines are in each scene card above.|พาดหัวและบรรทัดรองอยู่ในการ์ดของแต่ละซีนด้านบน]]</p>
+</section>
+
+<section class="card"><h2><b>6</b>[[Price and promotion|ราคาและโปรโมชัน]] <i>[[optional|ไม่บังคับ]]</i></h2>
+  <p class="hint">[[Only what you type here will appear in the video. Leave blank for no price or promo.|ในวิดีโอจะมีเฉพาะสิ่งที่พิมพ์ที่นี่ ถ้าเว้นว่างจะไม่แสดงราคาหรือโปรโมชัน]]</p>
+  <div class="row2">
+    <label>[[Price|ราคา]]<input data-k="price" type="text" data-ph="Type exactly as it should appear|พิมพ์ตามที่ต้องการให้ขึ้นจริง"></label>
+    <label>[[Promo mechanic|รูปแบบโปรโมชัน]]<select data-k="promo"><option value="">[[None|ไม่มี]]</option><option value="Buy 2 get 1">Buy 2 get 1</option><option value="% off">% off</option><option value="Bundle">Bundle</option><option value="Free gift">Free gift</option><option value="Custom">Custom</option></select></label>
+  </div>
+  <label>[[Promo details|รายละเอียดโปรโมชัน]]<input data-k="promoDetail" type="text" data-ph="e.g. the percentage, bundle contents, wording|เช่น เปอร์เซ็นต์ รายการในชุด ข้อความ"></label>
+  <div class="row2">
+    <label>[[Promo starts|เริ่ม]]<input data-k="promoStart" type="date"></label>
+    <label>[[Promo ends|สิ้นสุด]]<input data-k="promoEnd" type="date"></label>
+  </div>
+  <label>[[Channel / retailer|ช่องทาง / ร้านค้า]]</label>
+  <div class="chips" data-chips="channels"></div>
+  <input data-k="channelCustom" type="text" data-ph="Other channel (optional)|ช่องทางอื่น (ไม่บังคับ)">
+</section>
+
+<section class="card"><h2><b>7</b>[[Sound|เสียง]]</h2>
+  <div class="row3">
+    <label>[[Music mood|อารมณ์เพลง]]<select data-k="music"><option value="">[[Your choice|เลือกให้เอง]]</option><option value="upbeat and happy">Upbeat / happy</option><option value="festive">Festive</option><option value="chill">Chill</option><option value="energetic">Energetic</option><option value="premium / elegant">Premium / elegant</option><option value="playful">Playful</option><option value="none">[[No music|ไม่มีเพลง]]</option></select></label>
+    <label>[[Tempo|จังหวะ]]<select data-k="tempo"><option value="">[[Your choice|เลือกให้เอง]]</option><option value="slow">Slow</option><option value="medium">Medium</option><option value="fast">Fast</option></select></label>
+    <label>BPM<input data-k="bpm" type="number" min="40" max="220" data-ph="Optional|ไม่บังคับ"></label>
+  </div>
+  <div class="row2">
+    <label>[[Genre / reference|แนวเพลง / ตัวอย่าง]]<input data-k="genre" type="text" data-ph="Optional|ไม่บังคับ"></label>
+    <label>[[Transition sound effects|เสียงเอฟเฟกต์ตอนเปลี่ยนฉาก]]<select data-k="sfx"><option value="">[[Your choice|เลือกให้เอง]]</option><option value="on">[[On|เปิด]]</option><option value="off">[[Off|ปิด]]</option></select></label>
+  </div>
+  <label>[[Voiceover script|สคริปต์เสียงพากย์]] <i>[[optional|ไม่บังคับ]]</i><textarea data-k="vo" rows="3"></textarea></label>
+</section>
+
+<section class="card"><h2><b>8</b>[[Other|อื่น ๆ]]</h2>
+  <div class="row2">
+    <label>[[Transition style|สไตล์การเปลี่ยนฉาก]]<select data-k="transition"><option value="">[[Your choice|เลือกให้เอง]]</option><option value="hard cut">Cut</option><option value="wipe">Wipe</option><option value="slide">Slide</option><option value="zoom">Zoom</option><option value="whip pan">Whip pan</option><option value="flip">Flip</option><option value="fade">Fade</option><option value="pop / bounce">Pop / bounce</option></select></label>
+    <label>[[Logo placement|ตำแหน่งโลโก้]]<select data-k="logo"><option value="">[[Your choice|เลือกให้เอง]]</option><option value="top-left">Top-left</option><option value="top-center">Top-center</option><option value="top-right">Top-right</option><option value="bottom-center">Bottom-center</option><option value="end card only">[[End card only|เฉพาะเอนด์การ์ด]]</option><option value="none">[[No logo|ไม่มีโลโก้]]</option></select></label>
+  </div>
+  <label>[[Hashtags|แฮชแท็ก]] <i>[[optional · suggestions, edit freely|ไม่บังคับ · ตัวอย่าง แก้ได้]]</i></label>
+  <div class="chips" data-chips="hashtags"></div>
+  <input data-k="hashCustom" type="text" data-ph="More hashtags, separated by spaces|แฮชแท็กอื่น คั่นด้วยเว้นวรรค">
+  <label>[[Anything else|อื่น ๆ ที่อยากบอก]]<textarea data-k="notes" rows="3"></textarea></label>
+</section>
+
+<section class="card presets"><h2><b>★</b>[[Presets and reset|พรีเซ็ตและรีเซ็ต]]</h2>
+  <div class="row2">
+    <label>[[Preset name|ชื่อพรีเซ็ต]]<input id="pName" type="text" data-ph="e.g. Coco Christmas|เช่น Coco คริสต์มาส"></label>
+    <div class="btns"><button type="button" id="pSave" class="btn">[[Save preset|บันทึกพรีเซ็ต]]</button></div>
+  </div>
+  <div class="row2">
+    <label>[[Saved presets|พรีเซ็ตที่บันทึกไว้]]<select id="pList"></select></label>
+    <div class="btns"><button type="button" id="pLoad" class="btn">[[Load|โหลด]]</button><button type="button" id="pDel" class="btn ghost">[[Delete|ลบ]]</button></div>
+  </div>
+  <button type="button" id="reset" class="btn ghost wide">[[Reset form|ล้างฟอร์ม]]</button>
+  <p class="hint">[[Presets are saved in this browser only.|พรีเซ็ตเก็บไว้ในเบราว์เซอร์นี้เท่านั้น]]</p>
+</section>
+</form>
+
+<aside class="col pv" id="preview">
+  <div class="pvbox">
+    <div class="pvhead"><h2>[[Prompt for 3.Marketing-Image Gen|พรอมต์สำหรับ 3.Marketing-Image Gen]]</h2><button type="button" id="copy" class="btn big">[[Copy prompt|คัดลอกพรอมต์]]</button></div>
+    <textarea id="out" readonly spellcheck="false"></textarea>
+    <p class="hint"><span id="count"></span> · [[Paste it into the chat of 3.Marketing-Image Gen.|นำไปวางในแชทของ 3.Marketing-Image Gen]]</p>
+  </div>
+</aside>
+</main>
+<div class="mbar"><a href="#preview" class="btn ghost">[[Preview|ดูพรอมต์]]</a><button type="button" id="copy2" class="btn big">[[Copy prompt|คัดลอกพรอมต์]]</button></div>
+<div id="toast" role="status" aria-live="polite">Copied ✓</div>
+<footer>[[Static page, no data leaves your browser. Product data from malee.co.th.|หน้าเว็บแบบสแตติก ข้อมูลไม่ถูกส่งออกจากเบราว์เซอร์ ข้อมูลสินค้าจาก malee.co.th]]</footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body></html>
